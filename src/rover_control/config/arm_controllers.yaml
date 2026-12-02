@@ -1,0 +1,21 @@
+joint_state_controller:
+  type: joint_state_controller/JointStateController
+  publish_rate: 50
+
+arm_controller:
+  type: position_controllers/JointTrajectoryController
+  joints:
+    - shoulder_pitch_joint
+    - shoulder_roll_joint
+    - elbow_joint
+    - wrist_joint
+    - gripper_joint
+  gains:
+    shoulder_pitch_joint: {p: 120, i: 0, d: 2}
+    shoulder_roll_joint:  {p: 120, i: 0, d: 2}
+    elbow_joint:          {p: 100, i: 0, d: 2}
+    wrist_joint:          {p: 80,  i: 0, d: 1}
+    gripper_joint:        {p: 50,  i: 0, d: 0.5}
+  state_publish_rate:  25
+  action_monitor_rate: 10
+  stop_trajectory_duration: 0.5
